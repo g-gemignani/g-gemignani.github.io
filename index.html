@@ -1,3 +1,49 @@
 ---
 layout: front
 ---
+<header id="top"><picture><source media="(max-width:700px)" srcset="/img/sky-s.webp"><img src="/img/sky.webp" alt=""></picture>
+{% include nav.html %}
+<div class="hi"><h1>Guglielmo Gemignani</h1><p class="role">Head of Software at Twentyfour Industries, Munich</p><p>I build teams and software for machines that act on their own. Today they fly. Before that, they worked in warehouses.</p><a class="btn" href="#robots">See the robots</a><a class="btn alt" href="#cv">Read my CV</a></div></header>
+<main id="main">
+<section id="robots"><div class="in"><h2>Robots that run my teams’ software</h2><p class="intro">In ten years at Magazino, I went from robotics engineer to head of a team of more than 20 developers. My teams wrote software for these three robots.</p></div>
+<ul class="bots">
+<li><a href="https://www.youtube.com/watch?v=R-jDYvZLctU"><img src="/img/portfolio/eae.webp" alt="The yellow EAE 212a robot moves a pallet" loading="lazy" style="object-position:0%"><h3>EAE 212a</h3><p>Moves pallets on the floor for Jungheinrich. iF Design Award and Red Dot Award 2026.</p><span class="go">Watch the video</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=LX86Kj5-U3I"><img src="/img/portfolio/soto.webp" alt="SOTO, a white mobile robot that holds blue containers" loading="lazy" style="object-position:56%"><h3>SOTO</h3><p>Carries containers to the production line. Best Product, LogiMAT 2018, and Best of Industry Award 2024.</p><span class="go">Watch the video</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=GkgxTrbMg0s"><img src="/img/portfolio/toru.webp" alt="TORU, a tall robot with a glass body, carries shoe boxes between warehouse shelves" loading="lazy" style="object-position:50%"><h3>TORU</h3><p>Picks single boxes from shelves. Best ROS-Based Product, ROS Awards 2020.</p><span class="go">Watch the video</span></a></li>
+</ul></section>
+<section id="ask"><div class="in"><p class="ask">How can a machine learn and reason about how to act in a complex world?</p>
+<p class="me">That question has followed me since my studies. I trained as a physicist and did a PhD in robotics and AI at Sapienza University of Rome. As a PhD visitor at Carnegie Mellon University, I did research at the CORAL Lab. Now I am Head of Software at Twentyfour Industries in Munich, where I lead the software for drones and their Ground Control Stations. I also work with AI and large language models, and on AI and IT compliance. <a href="/about/">More about me</a></p></div></section>
+<section id="work"><div class="in"><h2>Products and open source</h2><ul class="cards w">
+<li><div class="term" aria-hidden="true"><span>$ sudo nixos-rebuild</span><span>&nbsp;&nbsp;switch --flake .</span></div><span class="y">2026</span><h3><a href="https://github.com/g-gemignani/nixos-config">My NixOS machines</a></h3><p class="soft">My laptop and work VM, built from one repository</p></li>
+<li><img src="/img/portfolio/termviz.webp" loading="lazy" alt=""><span class="y">2026</span><h3><a href="https://github.com/carzum/termviz/pull/102">Termviz</a></h3><p class="soft">ROS data in a terminal. Contributor, ROS 2 support</p></li>
+<li><img src="/img/portfolio/nix.webp" loading="lazy" alt=""><span class="y">2026</span><h3><a href="/jh-robotics-nix/">Nixifying a robotics stack</a></h3><p class="soft">Article on reproducible robot software</p></li>
+<li><img src="/img/portfolio/diagnostics.webp" loading="lazy" alt=""><span class="y">2025</span><h3><a href="https://wiki.ros.org/diagnostics">ROS Diagnostics</a></h3><p class="soft">Health monitoring for ROS robots. ROS 1 maintainer</p></li>
+<li><img src="/img/portfolio/aiplan.webp" loading="lazy" alt=""><span class="y">2023</span><h3><a href="https://www.aiplan4eu-project.eu/">AIPlan4EU</a></h3><p class="soft">EU project on automated planning. Contributor</p></li>
+<li><img src="/img/portfolio/robodevops.webp" loading="lazy" alt=""><span class="y">2022</span><h3><a href="https://www.iks.fraunhofer.de/en/publications/whitepapers-studies/whitepaper-devops-cyber-physical-systems.html">RoboDevOps</a></h3><p class="soft">White paper on DevOps for robots, Bavarian research project. Contributor</p></li>
+<li><img src="/img/portfolio/acros.webp" loading="lazy" alt=""><span class="y">2020</span><h3><a href="https://www.youtube.com/watch?v=1FGD0V1_jPE">ACROS.AI</a></h3><p class="soft">Product launched with my team at Magazino</p></li>
+<li><img src="/img/portfolio/pyswip.webp" loading="lazy" alt=""><span class="y">2020</span><h3><a href="https://github.com/yuce/pyswip">PySwip</a></h3><p class="soft">SWI-Prolog from Python. Contributor</p></li>
+<li><img src="/img/portfolio/pnp.webp" loading="lazy" alt=""><span class="y">2015</span><h3><a href="https://github.com/iocchi/PetriNetPlans">Petri Net Plans</a></h3><p class="soft">Robot plans as Petri nets. Contributor</p></li></ul><h2 class="gap">Research and studies</h2><ul class="cards w c">
+<li><img src="/img/portfolio/phd.webp" loading="lazy" alt=""><span class="y">2016</span><h3><a href="/files/PhD.pdf">PhD thesis</a></h3><p class="soft">Knowledgeable Robots Through Multimodal HRI</p></li>
+<li><img src="/img/portfolio/baxter.webp" loading="lazy" alt=""><span class="y">2015</span><h3><a href="https://www.youtube.com/watch?v=4nLjuLhFUvk">Multi-robot task acquisition</a></h3><p class="soft">Learning through sparse coordination</p></li>
+<li><img src="/img/portfolio/nao.webp" loading="lazy" alt=""><span class="y">2013</span><h3><a href="https://www.youtube.com/watch?v=nFI_zlDxHZI&amp;list=PLMGKcftcn4Xa_wU0muaf2IH-iIgUATVTn">RoboCup 2013, Standard Platform League</a></h3><p class="soft">First at Iran Open, third at German Open</p></li>
+<li><img src="/img/portfolio/mapping.webp" loading="lazy" alt=""><span class="y">2013</span><h3><a href="https://www.youtube.com/watch?v=KiG7NG0J0OI&amp;list=PLMGKcftcn4XZc3MNJTRLcbsjQmx25CL3f&amp;index=11">Semantic mapping</a></h3><p class="soft">A robot learns a place from a person</p></li>
+<li><img src="/img/portfolio/msc.webp" loading="lazy" alt=""><span class="y">2012</span><h3><a href="/files/MSCThesis.pdf">MSc thesis</a></h3><p class="soft">Readout system of a microcapillary position detector filled with scintillating liquid</p></li>
+<li><img src="/img/portfolio/bsc.webp" loading="lazy" alt=""><span class="y">2010</span><h3><a href="/files/BacThesis.pdf">BSc thesis</a></h3><p class="soft">Numerical solution of the one-dimensional Schrödinger equation (in Italian)</p></li></ul></div></section>
+<section id="research"><div class="in two"><div><h2>Patents</h2><ul class="rows">
+<li><span>US patent, 2026</span><h3><a href="https://patents.google.com/patent/US12589490B2/en">Capabilities for error categorization, reporting and introspection of a technical apparatus</a></h3></li>
+<li><span>US patent, 2025</span><h3><a href="https://patents.google.com/patent/US12379711B2/en">Controlling an apparatus with a behavior tree</a></h3></li>
+<li><span>EP, pending</span><h3><a href="https://patents.google.com/patent/EP4647920A1/en">Testbench for robot behavior trees</a></h3></li>
+<li><span>EP, pending</span><h3><a href="https://patents.google.com/patent/EP4647217A1/en">Tasking robots using a job data structure</a></h3></li>
+</ul></div>
+<div><h2>Papers</h2><ul class="rows">
+<li><span>ICAPS 2023</span><h3><a href="/files/papers/Koeckemann-etal-2023-ICAPS.pdf">Planning for Automated Testing of Implicit Constraints in Behavior Trees</a></h3></li>
+<li><span>Chapter 2017</span><h3><a href="/files/papers/dialogue.pdf">Dialogue with Robots to Support Symbiotic Autonomy</a></h3></li>
+<li><span>RAS 2016</span><h3><a href="/files/papers/living.pdf">Living with Robots: Interactive Environmental Knowledge Acquisition</a></h3></li>
+<li><span>IROS 2016</span><h3><a href="/files/papers/multirobot.pdf">Multi-Robot Search for a Moving Target: Integrating World Modeling, Task Assignment and Context</a></h3></li>
+</ul><a class="btn" href="/publications/">See all 22 papers</a></div></div></section>
+<section id="cv"><div class="in two"><div><h2>CV</h2><p class="intro">Eleven years in industrial robotics and drones, after a PhD in robotics and AI. The full CV has two pages.</p><a class="btn" href="/files/CV.pdf">Download CV (PDF)</a></div><ul class="rows jobs"><li><span>Since July 2026</span><h3>Head of Software</h3><p>Twentyfour Industries, Munich</p></li>
+<li><span>2022 to 2026</span><h3>Head of Robotic Integration</h3><p>Magazino, a Jungheinrich company, Munich</p></li>
+<li><span>2018 to 2022</span><h3>Team Lead Behaviors &amp; Reasoning</h3><p>Magazino, Munich</p></li>
+<li><span>2017</span><h3>Senior Robotics Software Engineer</h3><p>Magazino, Munich</p></li>
+<li><span>2015 to 2017</span><h3>Robotics Software Engineer</h3><p>Magazino, Munich</p></li></ul></div></section>
+</main>

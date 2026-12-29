@@ -1,25 +1,17 @@
----
 <!DOCTYPE html>
 <html lang="en">
-
 {% include head.html %}
-
-<body id="page-top" class="inner-page{% if page.body_class %} {{ page.body_class }}{% endif %}">
-  <a class="sr-only sr-only-focusable" href="#main-content">Skip to main content</a>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="ph">
   {% include nav.html %}
-  <main id="main-content" class="page-shell">
-    <section class="page-section">
-      <div class="container page-container">
-        <div class="page-header">
-          <h1 class="page-title">{{ page.title | escape }}</h1>
-        </div>
-        <div class="page-content">
-          {{ content }}
-        </div>
-      </div>
-    </section>
-  </main>
-  {% include scripts.html %}
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.lead %}<p>{{ page.lead }}</p>{% endif %}
+</header>
+<main id="main"><section><div class="in">
+{% if page.wide %}{{ content }}{% else %}<div class="art">
+{{ content }}</div>{% endif %}
+</div></section></main>
+{% include footer.html %}
 </body>
-
 </html>

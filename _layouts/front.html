@@ -1,19 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-
 {% include head.html %}
-
-<body id="page-top">
-  <a class="sr-only sr-only-focusable" href="#main-content">Skip to main content</a>
-  {% include nav.html %}
-  <main id="main-content">
-    {% include header.html %}
-    {% include about_me.html %}
-    {% include portfolio.html %}
-    {% include resume.html %}
-    {% include contact.html %}
-  </main>
-  {% include scripts.html %}
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+{{ content }}
+{% include footer.html %}
 </body>
-
 </html>

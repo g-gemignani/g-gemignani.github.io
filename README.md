@@ -2,7 +2,7 @@
 This project contains the code to build my personal page website. You can see it in action at the following link: [https://g-gemignani.github.io](https://g-gemignani.github.io/).
 
 ## About the page
-This **static web page** is created using [*Jekyll*](https://jekyllrb.com/) and the [Creative Theme](https://startbootstrap.com/template-overviews/creative/) from [Start Bootstrap](https://startbootstrap.com). You can see the original template live in action at <https://volny.github.io/creative-theme-jekyll/>.
+This **static web page** is created using [*Jekyll*](https://jekyllrb.com/). It has its own design, with no theme, no framework and no JavaScript. The colors and the typefaces match the CV in `files/CV.pdf`, which `cv-source` builds.
 
 ## Adapt and build this page
 
@@ -35,7 +35,9 @@ After getting a local copy of the website, you can now start modifying it:
 
 1. Adapt the pages to your needs. There are many places that you need to modify in order to fully customize this page. However, some good places to star are the follow:
    - Personal information: `_config.yml` and `about.md`
-   - Modify the structure of the page (reorder or remove section): `_layouts/front.html`
+   - The front page, with the robots, the projects and the roles: `index.html`
+   - The papers and the patents: `publications.html`
+   - The colors, the typefaces and the layout: `css/site.css`
 
 2. Every time you save a change the static page hosted by *bundle* should regenerate by itself. However if this is not the case, stop the current **bundle** server and start it again (last command from the [Jekyll installation instructions](#deploy_code))
 

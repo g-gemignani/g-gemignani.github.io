@@ -3,12 +3,8 @@ layout: page
 title: Nixifying a robotics stack
 permalink: /jh-robotics-nix/
 description: Notes on using Nix to make a robotics software stack more reproducible, inspectable, and maintainable.
-body_class: dark-page
+lead: "One of the areas I have been focusing on recently is the gradual nixification of a robotics software stack: moving from ad-hoc setup and environment drift toward something more reproducible, inspectable, and easier to maintain."
 ---
-
-<p class="page-intro page-lead">
-One of the areas I have been focusing on recently is the gradual nixification of a robotics software stack: moving from ad-hoc setup and environment drift toward something more reproducible, inspectable, and easier to maintain.
-</p>
 
 ## Why this mattered
 
@@ -37,3 +33,7 @@ For robotics, that kind of clarity matters. Reproducibility is not just a conven
 I see this effort as part of a broader engineering theme: making advanced robotics software easier to sustain. Good robotics engineering is not only about algorithms and behaviors. It is also about packaging knowledge in a way that other engineers can build on, debug, and trust.
 
 Nix is not a silver bullet, and adopting it in an existing robotics environment requires care. But as a long-term investment in reliability and maintainability, I think it is one of the more interesting directions I have worked on recently.
+
+## At home too
+
+NixOS is now my main personal operating system. One public repository, [nixos-config](https://github.com/g-gemignani/nixos-config), describes both my laptop and my work virtual machine: the system modules, the desktop, the editors and the encrypted secrets. Each machine is built straight from it, and a check runs on every change.

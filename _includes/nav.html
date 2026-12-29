@@ -1,49 +1,8 @@
-{% if page.url == "/" %}
-  {% assign section_prefix = "" %}
-  {% assign section_link_class = "page-scroll" %}
-  {% assign brand_href = "#page-top" %}
-  {% assign brand_class = "navbar-brand page-scroll" %}
-  {% assign nav_class = "navbar navbar-default navbar-fixed-top site-nav-solid" %}
-{% else %}
-  {% assign section_prefix = "/" | relative_url %}
-  {% assign section_link_class = "" %}
-  {% assign brand_href = "/" | relative_url %}
-  {% assign brand_class = "navbar-brand" %}
-  {% assign nav_class = "navbar navbar-default navbar-fixed-top site-nav-solid inner-page-nav" %}
-{% endif %}
-<nav id="mainNav" class="{{ nav_class }}">
-    <div class="container-fluid">
-        <div class="navbar-header">
-            <button type="button" class="navbar-toggle collapsed" aria-controls="site-menu" aria-expanded="false">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </button>
-            <a class="{{ brand_class }}" href="{{ brand_href }}">{{ site.author.name }}</a>
-        </div>
-
-        <div class="collapse navbar-collapse" id="site-menu">
-            <ul class="nav navbar-nav navbar-right">
-                <li>
-                    <a {% if section_link_class != "" %}class="{{ section_link_class }}"{% endif %} href="{{ section_prefix }}#about">Profile</a>
-                </li>
-                <li>
-                    <a href="{{ '/about/' | relative_url }}">About</a>
-                </li>
-                <li>
-                    <a {% if section_link_class != "" %}class="{{ section_link_class }}"{% endif %} href="{{ section_prefix }}#portfolio">Selected work</a>
-                </li>
-                <li>
-                    <a href="{{ '/publications/' | relative_url }}">Publications</a>
-                </li>
-                <li>
-                    <a href="{{ '/files/CV.pdf' | relative_url }}">CV</a>
-                </li>
-                <li>
-                    <a {% if section_link_class != "" %}class="{{ section_link_class }}"{% endif %} href="{{ section_prefix }}#contact">Contact</a>
-                </li>
-            </ul>
-        </div>
-    </div>
+<nav aria-label="Main">
+  <a href="/">{{ site.author.name }}</a>
+  <a href="/#robots">Robots</a>
+  <a href="/#work">Projects</a>
+  <a href="/publications/"{% if page.url == "/publications/" %} aria-current="page"{% endif %}>Papers</a>
+  <a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+  <a href="/#cv">CV</a>
 </nav>

@@ -1,21 +1,8 @@
 <head>
-
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ page.description | default: site.description | strip_html | strip_newlines | escape }}">
-    {% seo %}
-
-    <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="{{ '/css/bootstrap.min.css' | relative_url }}" type="text/css">
-
-    <!-- Self-hosted fonts -->
-    <link rel="stylesheet" href="{{ '/css/fonts.css' | relative_url }}" type="text/css">
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}" type="text/css">
-    <link rel="stylesheet" href="{{ '/css/custom_styles.css' | relative_url }}" type="text/css">
-
-    {% include custom-head.html %}
-
- </head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/tenor-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
