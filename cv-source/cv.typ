@@ -2,6 +2,7 @@
 #let linkblue = rgb("#000C8B")
 #let RULE = 220.7pt
 
+#set document(title: "Guglielmo Gemignani, CV", author: "Guglielmo Gemignani")
 #set page(
   width: 595.5pt,
   height: 842.25pt,
@@ -14,30 +15,18 @@
 #show link: it => text(fill: linkblue, underline(it))
 
 #let heading-l(title) = block(above: 16pt, below: 13pt)[
-  #text(font: "Tenor Sans", size: 13pt, tracking: 3.2pt)[#upper(title)]
+  #text(font: "Tenor Sans", size: 13pt, tracking: 2pt, kerning: false)[#upper(title)]
 ]
 
 #let side = (body) => pad(left: 33pt, right: 16pt, body)
 #let main = (body) => pad(left: 27.2pt, right: 47.5pt, body)
 
-#let dot(filled) = box(
-  baseline: 0pt,
-  rect(width: 5pt, height: 5pt, fill: if filled { black } else { rgb("#c8c8c8") }),
-)
-
-#let language(name, level) = block(below: 7pt)[
-  #grid(
-    columns: (58pt, 1fr),
-    text(size: 9pt, weight: "medium")[#name],
-    box(inset: (top: 1.5pt))[#for i in range(5) [#dot(i < level)#h(4pt)]],
-  )
-]
-
 #let job(title, dates, company, bullets, keywords) = block(below: 14pt, breakable: false)[
   #grid(
-    columns: (207pt, 1fr),
+    columns: (1fr, auto),
+    column-gutter: 8pt,
     align: (left, right + horizon),
-    par(justify: false, text(size: 12pt, weight: "medium", fill: maroon)[#title]),
+    par(justify: false, text(size: 11.5pt, weight: "medium", fill: maroon)[#title]),
     box(text(size: 9pt)[#dates]),  // a date never wraps
   )
   #v(-4pt)
@@ -45,7 +34,7 @@
   #v(1pt)
   #bullets
   #v(1pt)
-  #par(justify: true, text(size: 9pt)[#emph[Keywords]: #keywords])
+  #par(text(size: 9pt)[#emph[Keywords]: #keywords])
 ]
 
 #let edu(degree, school, note, years) = block(below: 11pt)[
@@ -54,7 +43,7 @@
   // The original bullets the school line and indents it under the degree.
   #list(indent: 8pt, body-indent: 9pt)[
     #text(size: 9pt, weight: "semibold")[#school] \
-    #text(size: 9pt)[#note, #years]
+    #text(size: 9pt)[#note, #box(years)]
   ]
 ]
 
@@ -76,7 +65,7 @@
   side[
     #align(center)[
       #box(clip: true, radius: 50%, width: 128pt, height: 128pt)[
-        #image("photo.jpg", width: 128pt, height: 128pt, fit: "cover")
+        #image("photo.jpg", width: 128pt, height: 128pt, fit: "cover", alt: "Portrait of Guglielmo Gemignani")
       ]
     ]
 
@@ -86,18 +75,22 @@
       columns: (22pt, 1fr),
       row-gutter: 11pt,
       align: (center + horizon, left + horizon),
-      image("icon-phone.png", width: 10pt), text(size: 9pt)[-],
       image("icon-web.png", width: 10pt), link("https://g-gemignani.github.io")[g-gemignani.github.io],
-      image("icon-mail.png", width: 11pt), text(size: 9pt)[guglielmogemignani\@gmail.com],
-      image("icon-pin.png", width: 8pt), text(size: 9pt)[81369, Munich, Germany],
+      box(fill: black, radius: 1.5pt, width: 10pt, height: 10pt, align(center + horizon, text(size: 7pt, weight: "bold", fill: white)[in])), link("https://www.linkedin.com/in/guglielmo-gemignani")[guglielmo-gemignani],
+      image("icon-mail.png", width: 11pt), link("mailto:guglielmogemignani@gmail.com")[guglielmogemignani\@gmail.com],
+      image("icon-pin.png", width: 8pt), text(size: 9pt)[81369 Munich, Germany],
     )
 
     #heading-l[Education]
 
-    #edu[PhD Visitor][Carnegie Mellon University][CORAL Laboratory][2014-2015]
-    #edu[PhD in Robotics and Artificial Intelligence][Sapienza, University of Rome][#emph[Thesis]: Acquiring Knowledge Through Multi-Modal Human-Robot Interaction][2012-2016]
-    #edu[Laurea Magistrale in Electronic Physics][Sapienza, University of Rome][#emph[Thesis]: Study of the Readout System of a Microcapillary Position Detector Filled with Scintillating Liquid][2010-2012]
-    #edu[Laurea Triennale in Physics][Università degli studi di Pisa][#emph[Thesis]: Numerical Solution of the Unidimensional Schrödinger Equation][2007-2010]
+    #edu[PhD Visitor][Carnegie Mellon University][Research at the CORAL Laboratory][2014–2015]
+    #edu[PhD in Robotics and Artificial Intelligence][Sapienza, University of Rome][#emph[Thesis]: Knowledgeable Robots Through Multimodal HRI][2012–2016]
+    #edu[Laurea Magistrale in Electronic Physics][Sapienza, University of Rome][#emph[Thesis]: Study of the Readout System of a Microcapillary Position Detector Filled with Scintillating Liquid][2010–2012]
+    #edu[Laurea Triennale in Physics][Università degli studi di Pisa][#emph[Thesis]: Numerical Solution of the One-Dimensional Schrödinger Equation][2007–2010]
+
+    #heading-l[Languages]
+
+    #block(below: 10pt)[#box[Italian (mother tongue),] #box[English (fluent),] #box[German (advanced),] #box[French (basic)]]
   ],
   main[
     #pad(right: -22pt)[#text(size: 28pt, weight: "medium")[Guglielmo Gemignani]]
@@ -106,36 +99,39 @@
 
     #heading-l[Profile]
 
-    #par(justify: true)[
-      A robotics and AI expert with 15+ years of experience and more than eight
-      years leading engineering teams. Currently leads the software department of
+    #par[
+      A robotics and AI expert with 14 years of experience in research and industry,
+      and more than eight years leading engineering teams. Currently leads the software department of
       a startup building uncrewed aerial systems, covering drone software and
       Ground Control Stations, from architecture and autonomy to simulation,
-      software QA, and compliance with aerospace standards. Holds a PhD in
-      Robotics and Artificial Intelligence, with 20+ academic publications and
-      four patents.
+      software QA, and compliance with aerospace standards. Also works with
+      LLMs and AI, and on AI and IT compliance. Holds a PhD in
+      Robotics and Artificial Intelligence. Author of 20+ academic
+      publications and inventor on two granted US patents.
     ]
 
     #heading-l[Work Experience]
 
-    #job[Head of Software][Jul 2026 - Present][Twentyfour Industries | Munich][
+    #job[Head of Software][Jul 2026 – Present][Twentyfour Industries | Munich][
       - Lead the software department of a startup building uncrewed aerial systems.
       - Responsible for drone software and Ground Control Stations, from architecture and autonomy to simulation and software quality assurance.
+      - Work with AI and large language models (LLMs), and on AI and IT compliance.
       - Own compliance with aerospace standards, and hire and grow the engineering organization.
-    ][UAS, Ground Control Stations, Autonomy, Simulation, SW QA, Aerospace Standards, Hiring]
+    ][UAS, Ground Control Stations, Autonomy, Simulation, LLMs, AI, AI & IT Compliance, SW QA, Aerospace Standards, Hiring]
 
-    #job[Head of Robotic Integration][Mar 2022 - Jul 2026][Magazino - a Jungheinrich Company | Munich][
-      - Disciplinary supervisor and technical lead for a team of 20+ developers across two companies.
+    #job[Head of Robotic Integration][Mar 2022 – Jul 2026][Magazino, a Jungheinrich company | Munich][
+      - Line manager and technical lead for a team of 20+ developers across two companies.
       - Responsible for robot architecture design, behavior development, robot simulators, and software and hardware quality assurance.
-      - Focus on developing high-level software for autonomous robots, including #link("https://www.youtube.com/watch?v=GkgxTrbMg0s")[TORU], #link("https://www.youtube.com/watch?v=LX86Kj5-U3I")[SOTO], and #link("https://www.youtube.com/watch?v=R-jDYvZLctU")[Jungheinrich's EAEa].
-      - Managed and enhanced a commercial Behavior Tree-based framework, adopted by multinational companies for autonomous robot behavior development, contributing to the successful acquisition of the company.
-    ][SCRUM, SAFe, Product Owner, Product Requirements, Behavior Trees, VDA5050, SW & HW QA, ROS, Unity, Gazebo, GitLab, Docker, Testing Strategy]
+      - Focus on developing high-level software for autonomous robots, including #link("https://www.youtube.com/watch?v=GkgxTrbMg0s")[TORU], #link("https://www.youtube.com/watch?v=LX86Kj5-U3I")[SOTO], and #link("https://www.youtube.com/watch?v=R-jDYvZLctU")[Jungheinrich EAE 212a].
+      - Managed a commercial Behavior Tree framework that multinational companies adopted. It contributed to the acquisition of the company.
+      - SOTO won the Best of Industry Award 2024 in robotics. The EAE 212a won the iF Design Award and the Red Dot Award in 2026.
+    ][Scrum, SAFe, Product Owner, Product Requirements, Behavior Trees, VDA5050, SW & HW QA, ROS, Unity, Gazebo, GitLab, Docker, Testing Strategy]
 
-    #job[Team Lead Behaviors & Reasoning][Jan 2018 - Mar 2022][Magazino GmbH | Munich][
+    #job[Team Lead Behaviors & Reasoning][Jan 2018 – Mar 2022][Magazino GmbH | Munich][
       - Supervised a multidisciplinary team, specializing in robot behavior development, data analysis, and software QA.
-      - Directed the team's contributions to the successful development and launch of three innovative products: #link("https://www.youtube.com/watch?v=GkgxTrbMg0s")[TORU], #link("https://www.youtube.com/watch?v=LX86Kj5-U3I")[SOTO], #link("https://www.youtube.com/watch?v=1FGD0V1_jPE")[ACROS.AI].
-      - Ensured the delivery of high-quality software through robust testing, analysis, and agile development practices.
-    ][Behavior trees, Automated planning, SW QA, Gazebo, Buildbot, Data Analysis, Jupyter, GCP.]
+      - Brought two products to launch with the team: #link("https://www.youtube.com/watch?v=LX86Kj5-U3I")[SOTO] (Best Product, LogiMAT 2018) and #link("https://www.youtube.com/watch?v=1FGD0V1_jPE")[ACROS.AI].
+      - Responsible for software testing, data analysis, and agile development practices.
+    ][Behavior Trees, Automated Planning, SW QA, Gazebo, Buildbot, Data Analysis, Jupyter, GCP]
   ],
 )
 
@@ -145,13 +141,6 @@
 #grid(
   columns: (RULE, 1fr),
   side[
-    #heading-l[Languages]
-
-    #language("Italian", 5)
-    #language("English", 5)
-    #language("German", 4)
-    #language("French", 2)
-
     #heading-l[Skills]
 
     #block(below: 10pt)[
@@ -159,34 +148,31 @@
         spacing: 9pt,
         [Agile Development],
         [Nonviolent Communication],
-        [Effective Leadership],
-        [Python],
-        [C++],
-        [Prolog],
+        [Leadership],
+        [Python, C++, Rust, Bash, Prolog, Nix],
         [ROS],
-        [Nix, NixOS],
+        [NixOS, Debian (Ubuntu), macOS],
       )
     ]
 
     #heading-l[Additional Experience]
 
-    #extra[Author, maintainer and contributor of various open and closed source projects][#emph[Repositories]: #box[#link("https://github.com/ros/diagnostics")[ros/diagnostics]], #box[#link("https://github.com/aiplan4eu/UP4ROS2")[UP4ROS2]], #box[#link("https://github.com/yuce/pyswip")[pyswip]], #box[#link("https://github.com/iocchi/PetriNetPlans")[PetriNetPlans]], #box[#link("https://github.com/ros/geometry2")[ros/geometry2]], behavior_trees, robot_state_reasoning, topological_graph_planner, and others.]
-    #extra[European Project Reviewer][#emph[Project]: #link("https://sciroc.org")[SciRoc] (EU-H2020)]
-    #extra[SPC, PC and Reviewer for various international conferences][#emph[Conferences]: IJCAI, ECAI, AI\*IA, and others.]
+    #extra[Author, maintainer and contributor, open and closed source projects][#emph[Repositories]: #box[#link("https://github.com/g-gemignani/nixos-config")[nixos-config]], #box[#link("https://github.com/ros/diagnostics")[ros/diagnostics]], #box[#link("https://github.com/aiplan4eu/UP4ROS2")[UP4ROS2]], #box[#link("https://github.com/yuce/pyswip")[pyswip]], #box[#link("https://github.com/iocchi/PetriNetPlans")[PetriNetPlans]], #box[#link("https://github.com/ros/geometry2")[ros/geometry2]], behavior_trees, robot_state_reasoning, topological_graph_planner, and others.]
+    #extra[European Project Reviewer][#emph[Project]: #link("https://sciroc.eu")[SciRoc] (EU-H2020)]
+    #extra[Program committee member and reviewer for international conferences][#emph[Conferences]: IJCAI, ECAI, AI\*IA, and others.]
     #extra[International Research Project Contributor][#emph[Projects]: AIPlan4EU (EU-H2020 funded project), RoboDevOps (Bavarian funded project)]
-    #extra[Robocup 2013: Team Leader and coordination and behaviors developer of the SPQR team][#emph[Achieved 1st place at Iran Open 2013 & 3rd place at German Open 2013]]
+    #extra[RoboCup 2013: Team Leader, and developer of coordination and behaviors, of the SPQR team][#emph[Achieved 1st place at Iran Open 2013 & 3rd place at German Open 2013]]
   ],
   main[
-    #job[Senior Robotics Software Engineer][Mar 2017 - Dec 2017][Magazino GmbH | Munich][
-      - Led the development of behaviors, navigation, and deployment for #link("https://www.youtube.com/watch?v=GkgxTrbMg0s")[TORU], a state-of-the-art autonomous robot.
-      - Contributed to TORU's recognition as Best ROS-Based Product in 2020 and Best Product at LogiMAT in 2018.
-      - Played a key role in advancing TORU's capabilities, driving its adoption in commercial and industrial applications.
-    ][ROS, Behavior Trees, Django, Diagnostics, Prolog, Error modeling and Handling.]
+    #job[Senior Robotics Software Engineer][Mar 2017 – Dec 2017][Magazino GmbH | Munich][
+      - Led the development of behaviors, navigation, and deployment for #link("https://www.youtube.com/watch?v=GkgxTrbMg0s")[TORU], an autonomous mobile robot.
+      - TORU won Best ROS-Based Product at the ROS Awards 2020.
+    ][ROS, Behavior Trees, Django, Diagnostics, Prolog, Error Modeling and Handling]
 
-    #job[Robotics Software Engineer][Nov 2015 - Mar 2017][Magazino GmbH | Munich][
-      - Developed advanced navigation algorithms and behaviors for autonomous robots.
-      - Optimized robotic systems for improved performance, reliability, and adaptability in dynamic environments.
-    ][ROS, Move Base, Topological Graph Planner, NetworkX, Django, Behavior Trees.]
+    #job[Robotics Software Engineer][Nov 2015 – Mar 2017][Magazino GmbH | Munich][
+      - Developed navigation algorithms and behaviors for autonomous robots. TORU launched in 2016.
+      - Improved the performance and reliability of robots in changing environments.
+    ][ROS, Move Base, Topological Graph Planner, NetworkX, Django, Behavior Trees]
 
     #heading-l[Selected Publications]
 
@@ -194,10 +180,10 @@
     #v(2pt)
     #list(
       spacing: 7pt,
-      [#emph[Testbench for robot behavior trees.] *G. Gemignani*, M. Maerz, C. Ngan. European Patent and Trademark Office, filed on May 7th, 2024.],
-      [#emph[Tasking robots using a job data structure.] *G. Gemignani*, R. Mansilla Martin, M. Grimm, M. Maerz, M. Tenorth, C. Ngan. European Patent and Trademark Office, filed on May 7th, 2024.],
-      [#emph[Capabilities for error categorization, reporting and introspection of a technical apparatus.] *G. Gemignani*, M. Grimm, M. Tenorth. European Patent and Trademark Office, filed on August 8th, 2021.],
-      [#emph[Controlling an apparatus, e.g., a robot, with a behavior tree.] *G. Gemignani*. European Patent and Trademark Office, filed on February 4th, 2021.],
+      [#emph[Capabilities for error categorization, reporting and introspection of a technical apparatus.] *G.~Gemignani*, M. Grimm, M. Tenorth. US patent #link("https://patents.google.com/patent/US12589490B2/en")[US12589490B2], granted 2026. European application pending.],
+      [#emph[Controlling an apparatus, e.g., a robot, with a behavior tree.] *G.~Gemignani*. US patent #link("https://patents.google.com/patent/US12379711B2/en")[US12379711B2], granted 2025. European application pending.],
+      [#emph[Testbench for robot behavior trees.] C. Ngan, M. Maerz, *G.~Gemignani*. European application #link("https://patents.google.com/patent/EP4647920A1/en")[EP4647920A1], filed 2024, pending.],
+      [#emph[Tasking robots using a job data structure.] *G.~Gemignani*, R. Mansilla Martin, M. Grimm, M. Maerz, M. Tenorth, C. Ngan. European application #link("https://patents.google.com/patent/EP4647217A1/en")[EP4647217A1], filed 2024, pending.],
     )
 
     #v(4pt)
@@ -205,10 +191,10 @@
     #v(2pt)
     #list(
       spacing: 7pt,
-      [#emph[Planning for Automated Testing of Implicit Constraints in Behavior Trees.] U. Köckemann, D. Calisi, *G. Gemignani*, J. Renoux, and A. Saffiotti. International Conference on Automated Planning and Scheduling, ICAPS 2023.],
-      [#emph[Dialogue with Robots to Support Symbiotic Autonomy.] A. Vanzo, D. Croce, E. Bastianelli, *G. Gemignani*, R. Basili, D. Nardi. Dialogues with Social Robots, pp. 331-342, 2017.],
-      [#emph[Living with Robots: Interactive Environmental Knowledge Acquisition.] *G. Gemignani*, R. Capobianco, E. Bastianelli, D. D. Bloisi, L. Iocchi, D. Nardi. Robotics and Autonomous Systems, RAS 2016.],
-      [#emph[Multi-Robot Search for a Moving Target: Integrating World Modeling, Task Assignment and Context.] F. Riccio, E. Borzi, *G. Gemignani*, and D. Nardi. International Conference on Intelligent Robots and Systems, IROS 2016. RoboCup Best Paper Award.],
+      [#emph[Planning for Automated Testing of Implicit Constraints in Behavior Trees.] U. Köckemann, D. Calisi, *G.~Gemignani*, J. Renoux, and A. Saffiotti. International Conference on Automated Planning and Scheduling, ICAPS 2023.],
+      [#emph[Dialogue with Robots to Support Symbiotic Autonomy.] A. Vanzo, D. Croce, E. Bastianelli, *G.~Gemignani*, R. Basili, D. Nardi. Dialogues with Social Robots, pp. 331-342, 2017.],
+      [#emph[Living with Robots: Interactive Environmental Knowledge Acquisition.] *G.~Gemignani*, R. Capobianco, E. Bastianelli, D. D. Bloisi, L. Iocchi, D. Nardi. Robotics and Autonomous Systems, RAS 2016.],
+      [#emph[Multi-Robot Search for a Moving Target: Integrating World Modeling, Task Assignment and Context.] F. Riccio, E. Borzi, *G.~Gemignani*, and D. Nardi. International Conference on Intelligent Robots and Systems, IROS 2016. RoboCup Best Paper Award.],
     )
 
     #v(6pt)
